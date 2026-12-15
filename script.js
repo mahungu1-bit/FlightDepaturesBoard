@@ -14,7 +14,7 @@ const statusSelect = document.getElementById("status-select");
 const gateInput = document.getElementById("gate-input");
 const feedback = document.getElementById("feedback");
 const boardBody = document.getElementById("board-body");
-
+const summary = document.getElementById("summary");
 let highlightedId = null;
 let timerId = null;
 
@@ -47,6 +47,8 @@ function render() {
   const rows = [...flights]
     .sort((a, b) => a.departs.localeCompare(b.departs))
     .filter((f) => f.flightNo.toLowerCase().includes(query) || f.destination.toLowerCase().includes(query));
+    const delayedCount = flights.filter((f) => f.status === "Delayed").length;
+    summary.textContent = `Showing ${rows.length} of ${flights.length} flights • Delayed: ${delayedCount}`;
 
   rows.forEach((flight) => {
     const tr = document.createElement("tr");
